@@ -21,7 +21,7 @@ class PostForm
         return $schema
             ->columns(2)
             ->components([
-                Section::make("Post")->schema([
+                Section::make("Post")->description("Create or edit a post")->schema([
                     TextInput::make('title')
                         ->required()
                         ->minLength(3)
@@ -66,8 +66,16 @@ class PostForm
                             ->label('Published')
                             ->default(false)
                             ->inline(),
-                    ])
-                ])
+                    ]),
+                ]),
+                // Section::make("Authors")->schema([
+                //     Select::make('authors')
+                //         ->label('Authors')
+                //         ->multiple()
+                //         ->relationship('authors', 'name')
+                //         ->required()
+                //         ->rules(['exists:users,id']),
+                // ])->columnSpanFull(),
             ])->columns([
                 'default' => 1,
                 'md' => 2,

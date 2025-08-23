@@ -26,7 +26,8 @@ class PostsTable
                     ->openUrlInNewTab(),
                 TextColumn::make('title')
                     ->label('Title Post')
-                    ->searchable(),
+                    ->searchable()
+                    ->limit(50),
                 ColorColumn::make('color')
                     ->searchable(),
                 TextColumn::make('slug')
