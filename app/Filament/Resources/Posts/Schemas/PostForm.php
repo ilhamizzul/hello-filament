@@ -16,7 +16,7 @@ use Filament\Schemas\Schema;
 
 class PostForm
 {
-    public static function configure(Schema $schema): Schema
+    public static function configure(Schema $schema, bool $isRelationManager = false): Schema
     {
         return $schema
             ->columns(2)
@@ -26,18 +26,21 @@ class PostForm
                         ->required()
                         ->minLength(3)
                         ->maxLength(100)
-                        ->rules(['string']),
+                        ->rules(['string'])
+                        ->columnSpan($isRelationManager ? 2 : 1),
                     TextInput::make('slug')
                         ->required()
                         ->minLength(3)
                         ->maxLength(100)
                         ->unique(ignoreRecord: true)
                         ->rules(['alpha_dash']),
-                    Select::make('category_id')
-                        ->label('Category')
-                        ->relationship('category', 'name')
-                        ->required()
-                        ->rules(['exists:categories,id']),
+                    ...($isRelationManager ? [] : [
+                        Select::make('category_id')
+                            ->label('Category')
+                            ->relationship('category', 'name')
+                            ->required()
+                            ->rules(['exists:categories,id']),
+                    ]),
                     ColorPicker::make('color')
                         ->required()
                         ->regex('/^#[0-9A-Fa-f]{6}$/'),
