@@ -49,6 +49,6 @@ class User extends Authenticatable
 
     public function posts(): BelongsToMany
     {
-        return $this->belongsToMany(Post::class, 'post_users')->withTimestamps();
+        return $this->belongsToMany(Post::class, 'post_users')->withPivot(['order'])->withTimestamps();
     }
 }
