@@ -22,16 +22,30 @@ class PostForm
             ->columns(2)
             ->components([
                 Section::make("Post")->schema([
-                    TextInput::make('title')->required(),
-                    TextInput::make('slug')->required(),
+                    TextInput::make('title')
+                        ->required()
+                        ->minLength(3)
+                        ->maxLength(100)
+                        ->rules(['string']),
+                    TextInput::make('slug')
+                        ->required()
+                        ->minLength(3)
+                        ->maxLength(100)
+                        ->unique(ignoreRecord: true)
+                        ->rules(['alpha_dash']),
                     Select::make('category_id')
                         ->label('Category')
                         ->relationship('category', 'name')
-                        ->required(),
+                        ->required()
+                        ->rules(['exists:categories,id']),
                     ColorPicker::make('color')
-                        ->required(),
+                        ->required()
+                        ->regex('/^#[0-9A-Fa-f]{6}$/'),
                     MarkdownEditor::make('content')
-                        ->columnSpanFull(),
+                        ->columnSpanFull()
+                        ->required()
+                        ->minLength(10)
+                        ->maxLength(5000),
                 ])->columns(2)->columnSpan(2),
                 Group::make()->schema([
                     Section::make("Image")->collapsible()->schema([
@@ -39,11 +53,12 @@ class PostForm
                             ->image()
                             ->disk('public')
                             ->directory('thumbnails')
-                            ->visibility('public'),
+                            ->visibility('public')
+                            ->rules(['nullable', 'image', 'max:2048']), // max 2MB
                     ]),
                     Section::make("Meta")->schema([
                         TagsInput::make('tags')
-                                ->required(),
+                            ->required(),
                         Checkbox::make('is_published')
                             ->label('Published')
                             ->default(false)
