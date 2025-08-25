@@ -34,6 +34,7 @@ class PostResource extends Resource
     {
         return [
             RelationManagers\AuthorsRelationManager::class,
+            RelationManagers\CommentsRelationManager::class,
         ];
     }
 
